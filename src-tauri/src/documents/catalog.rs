@@ -437,10 +437,7 @@ pub(crate) fn search_documents_filtered_with_budget(
                 }
             }
         }
-        if matches.len() >= limit.max(1) {
-            return Ok(false);
-        }
-        Ok(true)
+        Ok(matches.len() < limit.max(1))
     })?;
     Ok(matches)
 }
